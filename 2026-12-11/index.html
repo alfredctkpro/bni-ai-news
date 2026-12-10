@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>把腦袋裡的，寫下來 · BNI 創智分會 2026-12-11</title>
+<title>新聞快打 x10：你腦袋裡的，AI 看不到 · BNI 創智分會 2026-12-11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -49,8 +49,9 @@
   /* ---- 封面 ---- */
   .cover-bni{height:54px;width:auto;margin-bottom:26px;}
   .cover-kicker{font-size:19px;font-weight:800;letter-spacing:.14em;color:var(--blue);margin-bottom:24px;}
-  .cover-title{font-size:108px;font-weight:900;letter-spacing:-2px;line-height:1.05;color:var(--ink);}
-  .cover-sub{font-size:30px;font-weight:500;color:var(--muted);margin-top:28px;}
+  .cover-title{font-size:90px;font-weight:900;letter-spacing:-2px;line-height:1.12;color:var(--ink);}
+  .cover-t1{display:inline-block;font-size:60px;letter-spacing:.02em;color:var(--muted);margin-bottom:6px;}
+  .cover-sub{font-size:29px;font-weight:500;color:var(--muted);margin-top:28px;max-width:1100px;line-height:1.5;}
   .cover-foot{font-size:19px;color:var(--soft);margin-top:48px;letter-spacing:.02em;}
 
   /* ---- 謝謝頁 ---- */
@@ -279,38 +280,276 @@
   .steps.sm{gap:10px;margin-top:20px;}
   .sheet li.last b,.sheet li.last span{color:var(--blue);font-weight:900;}
   .two .sub{font-size:21px;font-weight:600;color:var(--muted);margin-top:8px;}
+
+  /* ---- v2：合併冷開場 ---- */
+  .cold-duo{display:flex;gap:96px;justify-content:center;margin-top:40px;}
+  .cold-duo .cd{display:flex;flex-direction:column;align-items:center;}
+  .cold-num{font-size:112px;font-weight:900;line-height:1;letter-spacing:-2px;color:#ff4a63;}
+  .cold-num small{font-size:44px;color:#fff;margin-left:8px;letter-spacing:0;}
+  .cold-lbl{margin-top:10px;font-size:28px;font-weight:700;color:#c9c1b8;}
+
+  /* ---- v2：新聞快打（獨立區塊） ---- */
+  .news-date{font-size:19px;font-weight:700;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:5px 16px;background:#fff;}
+  .hero-line.nt{font-size:52px;line-height:1.2;letter-spacing:-.5px;}
+  .npts{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:10px;max-width:1060px;text-align:left;}
+  .npts li{position:relative;padding-left:30px;font-size:26px;line-height:1.45;font-weight:600;color:var(--ink);}
+  .npts li::before{content:"";position:absolute;left:0;top:.6em;width:12px;height:12px;border-radius:50%;background:var(--blue);}
+  .npts.sm{gap:8px;margin-top:18px;}
+  .npts.sm li{font-size:23px;}
+  .news-note{margin-top:12px;font-size:16px;line-height:1.5;color:var(--muted);max-width:1060px;}
+  .slide.center .case-line{text-align:left;}
+  .slide.center .datemark{max-width:1100px;line-height:1.5;}
+
+  /* ---- v3：文章介紹頁（真實截圖＋連結＋QR）；圖是黑底，用圓角＋陰影讓它在米白頁面上自然浮起 ---- */
+  .art{display:flex;gap:56px;align-items:center;justify-content:center;width:100%;margin-top:22px;}
+  .shot{flex:0 0 470px;height:430px;border-radius:20px;overflow:hidden;position:relative;background:#000;
+        box-shadow:0 22px 56px rgba(33,29,27,.30),0 3px 10px rgba(33,29,27,.18);}
+  /* 原圖 781×746，裁掉右側／上方黑邊，縮放 0.72，只留文章卡片與前兩段文字 */
+  .shot img{position:absolute;width:562px;height:auto;left:-35px;top:-9px;max-width:none;}
+  .art-side{flex:0 0 560px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:left;}
+  .qr-row{display:flex;align-items:center;gap:26px;}
+  .art-side img.qr{width:210px;height:210px;background:#fff;padding:10px;border:1px solid var(--line);border-radius:14px;}
+  .art-side .cap{font-size:34px;font-weight:900;color:var(--ink);line-height:1.3;}
+  .art-side .au{font-size:20px;color:var(--muted);line-height:1.5;margin-top:8px;}
+  .art-link{display:block;font-size:34px;font-weight:900;color:var(--blue);text-decoration:none;letter-spacing:-.3px;line-height:1.3;}
+  .art-link small{display:block;margin-top:4px;font-size:19px;font-weight:600;color:var(--muted);letter-spacing:0;word-break:break-all;}
+  .art-link:hover{text-decoration:underline;}
+
+  /* ---- v3b：兩條規矩（情境時間軸）＋可搬家頁 ---- */
+  .eg-tag{display:inline-block;margin-left:14px;font-size:17px;font-weight:800;letter-spacing:.04em;color:var(--muted);
+          border:2px dashed var(--soft);border-radius:999px;padding:3px 14px;background:#fff;vertical-align:1px;}
+  .flow{display:flex;align-items:stretch;gap:14px;width:100%;margin-top:22px;}
+  .flow .st{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-align:left;}
+  .flow .st.go{border:2px solid var(--blue);background:var(--blue-50);}
+  .flow .when{font-size:20px;font-weight:800;color:var(--blue);letter-spacing:.04em;}
+  .flow .do{font-size:34px;font-weight:900;line-height:1.25;color:var(--ink);margin:6px 0 8px;}
+  .flow .do .em{color:var(--blue);}
+  .flow .dd{font-size:22px;line-height:1.5;color:var(--muted);font-weight:600;}
+  .flow .ar{flex:none;align-self:center;font-size:44px;font-weight:900;color:var(--blue);}
+  .never{display:flex;align-items:center;gap:22px;width:100%;margin-top:20px;background:var(--ink);border-radius:18px;padding:18px 26px;text-align:left;}
+  .never .nl{flex:none;font-size:30px;font-weight:900;color:#fff;line-height:1.25;}
+  .never .nl .em{color:#ff6b80;}
+  .never .chips2{display:flex;gap:14px;flex:1;}
+  .never .ch{flex:1;font-size:26px;font-weight:900;color:var(--ink);background:#fff;border-radius:12px;padding:12px 10px;text-align:center;line-height:1.25;}
+
+  .mv{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;margin-top:26px;}
+  .mv .ai{flex:none;width:200px;border-radius:20px;padding:26px 10px;text-align:center;background:#fff;border:2px solid var(--line);}
+  .mv .ai .nm{font-size:46px;font-weight:900;line-height:1.1;color:var(--soft);}
+  .mv .ai .sb{margin-top:10px;font-size:21px;font-weight:700;color:var(--muted);line-height:1.4;}
+  .mv .ai.new{border-color:var(--blue);background:var(--blue-50);}
+  .mv .ai.new .nm,.mv .ai.new .sb b{color:var(--blue);}
+  .mv .link{flex:none;width:96px;text-align:center;}
+  .mv .link .a{font-size:50px;font-weight:900;color:var(--blue);line-height:1;}
+  .mv .link .c{font-size:18px;font-weight:800;color:var(--muted);margin-top:6px;line-height:1.35;}
+  .mv .pile{flex:none;width:430px;position:relative;padding-top:30px;}
+  .mv .pile .strap{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;background:var(--blue);color:#fff;
+                   font-size:18px;font-weight:900;letter-spacing:.1em;padding:5px 18px;border-radius:999px;white-space:nowrap;}
+  .mv .doc{display:flex;align-items:baseline;gap:14px;background:#fff;border:1px solid var(--line);border-left:7px solid var(--blue);
+           border-radius:8px;padding:10px 18px;margin-top:-4px;box-shadow:0 3px 8px rgba(33,29,27,.10);}
+  .mv .doc.d1{margin-top:0;transform:rotate(-.8deg);}
+  .mv .doc.d2{transform:translateX(8px) rotate(.6deg);}
+  .mv .doc.d3{transform:translateX(-6px) rotate(-.5deg);}
+  .mv .doc.d4{transform:translateX(5px) rotate(.7deg);}
+  .mv .doc b{font-size:28px;font-weight:900;color:var(--ink);}
+  .mv .doc span{font-size:20px;font-weight:600;color:var(--muted);}
+
+  /* ---- v3：黑底頁（冷開場）移到新聞區之後；頁尾導覽改淺色，數字才看得到 ---- */
+  body.on-dark .navbar .nav-count{color:#a89f94;}
+  body.on-dark .navbar .nav-count b{color:#fff;}
+  body.on-dark .navbar .nav-arrow{color:#8a8178;}
+  body.on-dark .navbar .nav-arrow:hover{color:#fff;background:rgba(255,255,255,.12);}
 </style>
 </head>
 <body>
 <div id="stage">
 
-  <!-- ===== 0 · 冷開場 ===== -->
-  <!-- P1 冷開場：數字 -->
-  <section class="slide center dark">
-    <p class="cold-lines">12 月初，美國一位創業家在 X 上發了一篇長文。</p>
-    <p class="cold-big" style="margin-top:26px">不到一週，<br><span class="cold-red">1,123 萬</span>次觀看</p>
-    <p class="cold-src">X 公開數據，截至 2026-12-10（台灣時間）</p>
-  </section>
-
-  <!-- P2 冷開場：收藏 -->
-  <section class="slide center dark">
-    <p class="cold-lines">但更特別的是這個數字——</p>
-    <p class="cold-big" style="margin-top:26px"><span class="cold-red">11.2 萬</span>人按了收藏</p>
-    <p class="cold-lines">是按讚的將近 <b>4 倍</b>。<br>大家不是看完就走，是<b>存起來，要照著做</b>。</p>
-    <p class="cold-src">收藏 112,311　·　按讚 29,124　·　X 公開數據，截至 2026-12-10</p>
-  </section>
-
-  <!-- P3 封面 -->
+  <!-- P1 封面（v3：整場由封面開場） -->
   <section class="slide center">
     <img class="cover-bni" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="cover-kicker">BNI 創智分會　·　2026-12-11</p>
-    <h1 class="cover-title">把腦袋裡的，<br><span class="em">寫下來</span></h1>
-    <p class="cover-sub">一篇 1,100 萬人看過的 AI 說明書——老闆版</p>
+    <h1 class="cover-title"><span class="cover-t1">新聞快打 x10</span><br>你腦袋裡的，<span class="em">AI 看不到</span></h1>
+    <p class="cover-sub">先快打最近的 AI 新聞，再翻譯一篇 1,100 萬人看過的說明書——老闆版</p>
     <p class="cover-foot">Alfred Kang　·　CTK Pro</p>
     <img class="logo-tr" src="images/ctkpro-logo.png" alt="CTK Pro">
   </section>
 
-  <!-- P4 核心論點＋地圖 -->
+  <!-- ===== 新聞快打（10 則；分組：AI 公司變大了（Anthropic 兩頁）→ AI 開始替你做事 → 工具與資料 → 不只美國） ===== -->
+  <!-- P2 新聞 1／10 Anthropic 上市 -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 1/10</span><span class="news-topic">AI 公司變大了</span><span class="news-date">2026-11-19 · 台灣時間</span></div>
+    <p class="hero-line nt">Claude 的公司 Anthropic，<br><span class="em">上市了</span></p>
+    <ul class="npts">
+      <li>官方宣布 IPO 定價：<b>每股 83 美元</b></li>
+      <li>隔天（美東 11/19）起，在 <b>Nasdaq</b> 開始交易</li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>AI 公司已經大到要公開財報、對股東交代；你每天靠它做事，它就是你的供應商。</p>
+    <p class="datemark">出處：Anthropic 官方帳號 on X</p>
+  </section>
+
+  <!-- P3 新聞 2／10（新聞 1 後續）Anthropic 上市三週（可砍） -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 2/10</span><span class="news-topic">AI 公司變大了 · 新聞 1 後續</span><span class="news-date">美東 12/9 收盤 · 非投資建議</span></div>
+    <p class="hero-line nt">上市三週：一度<span class="em">跌破發行價</span>，<br>12/9 收盤高出發行價約 43%</p>
+    <ul class="npts sm">
+      <li>發行價 <b>83 美元</b>；首日（11/19）收 97.17，高於發行價 <b>17.1%</b></li>
+      <li>11/24 收 81.91，<b>跌破發行價</b>；12/4 收 126.00（高 51.8%）；12/9 收 118.47，市值約 <b>1.6 兆美元</b></li>
+      <li>接下來：<b>12/15</b> 首批限售股解禁（最多約 3.03 億股）；<b>12/21</b> 開盤前納入 <b>Nasdaq-100</b></li>
+    </ul>
+    <p class="news-note">※ 美東交易日收盤、<b>非投資建議</b>；市值取「約」；解禁股數是「最多」，不是預期賣出量</p>
+    <p class="case-line"><b>對做生意的人：</b>AI 供應商的股價與估值會劇烈波動，但你要的是服務穩定；選工具別綁死單一家，自己的做法寫下來、能帶著走。</p>
+    <p class="datemark">出處：Nasdaq 官方新聞稿、CNBC、S&amp;P Global 價格資料、Yahoo Finance（2026-12-10 查）</p>
+  </section>
+
+  <!-- P4 新聞 3／10 ChatGPT Wallet -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 3/10</span><span class="news-topic">AI 開始替你做事</span><span class="news-date">2026-11-14 · 台灣時間</span></div>
+    <p class="hero-line nt">ChatGPT 學會<span class="em">付錢</span>了——<br>但每一筆都要你點頭</p>
+    <ul class="npts">
+      <li>AI 助理在你<b>「核准」後</b>，代為下單付款</li>
+      <li>付款時，它<b>拿不到你的真實卡號</b>；每筆購買都要安全確認</li>
+      <li>OpenAI 先開放給<b>美國 Pro 訂閱者</b></li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>AI 從「幫你寫」走到「幫你花錢」。能花錢的工具，就要有人先定規矩：誰核准、多少錢以內。</p>
+    <p class="datemark">出處：OpenAI 官方公告、@ChatGPT on X</p>
+  </section>
+
+  <!-- P5 新聞 4／10 Grok Bot 打電話 -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 4/10</span><span class="news-topic">AI 開始替你做事</span><span class="news-date">2026-12-05 · 台灣時間</span></div>
+    <p class="hero-line nt">Grok Bot 可以用<br><span class="em">你自己的電話號碼</span>打電話</p>
+    <ul class="npts">
+      <li>電話是從<b>「你本人的號碼」</b>打出去的</li>
+      <li>官方帳號 12/5 宣布這項新功能</li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>AI 以你的名義開口，就等於你本人說的。哪些電話、哪些話可以讓它代打，要先講清楚。</p>
+    <p class="datemark">出處：Grok Bot 官方帳號 on X</p>
+  </section>
+
+  <!-- P6 新聞 5／10 Notion -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 5/10</span><span class="news-topic">工具與資料</span><span class="news-date">2026-12-08 · 台灣時間</span></div>
+    <p class="hero-line nt">Notion 執行長：<br>「客戶的資料，<span class="em">屬於客戶</span>」</p>
+    <ul class="npts">
+      <li>執行長 Ivan Zhao 成立<b>「Interoperable Context」工作小組</b></li>
+      <li><b>OpenAI、Microsoft、Nvidia</b> 都加入了</li>
+      <li>歡迎任何做 AI 的人加入</li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>你花時間寫給 AI 的背景資料，是你的資產。自己留一份，換哪一家 AI 都帶得走。</p>
+    <p class="datemark">出處：Ivan Zhao on X</p>
+  </section>
+
+  <!-- P7 新聞 6／10 Nano Banana 3 -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 6/10</span><span class="news-topic">工具與資料</span><span class="news-date">2026-12-09 · 台灣時間</span></div>
+    <p class="hero-line nt">Google 新的做圖 AI：<br><span class="em">Nano Banana 3</span></p>
+    <ul class="npts">
+      <li>可做<b>透明背景</b>、把圖<b>拆成圖層</b></li>
+      <li>可指定<b>色碼與字型</b>、放大到 <b>8K</b>；多輪修改維持一致</li>
+      <li>已在 <b>Gemini App、Google AI Studio</b> 推出</li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>做簡報、海報的初稿會更快；但品牌調性和最後定稿，仍然要有人把關。</p>
+    <p class="datemark">出處：@NanoBanana on X</p>
+  </section>
+
+  <!-- P8 新聞 7／10 Muse Ember 1.1（可砍） -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 7/10</span><span class="news-topic">工具與資料</span><span class="news-date">2026-12-09 · 台灣時間</span></div>
+    <p class="hero-line nt">Meta 新模型 <span class="em">Muse Ember 1.1</span>，<br>這一週免費</p>
+    <ul class="npts">
+      <li>Mark Zuckerberg 親自發文：Muse Ember 1.1 <b>已上線</b></li>
+      <li>在 Meta Model API，<b>未來一週免費</b></li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>免費期間，可以拿「不含客戶資料」的內容試用、比較看看；不用每個新工具都追。</p>
+    <p class="datemark">出處：Mark Zuckerberg（@finkd）on X</p>
+  </section>
+
+  <!-- P9 新聞 8／10 不只美國 ①：中國開放模型降價 -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 8/10</span><span class="news-topic">不只美國</span><span class="news-date">2026-11-16 ～ 12-05 · 台灣時間</span></div>
+    <p class="hero-line nt">中國的開放模型，<br>把<span class="em">價格打下來</span></p>
+    <ul class="npts sm">
+      <li>阿里 <b>Qwen</b>（12/4）：Qwen4-35B-A3B <b>開放權重</b>、Apache 2.0 授權；官方說<b>單張顯卡可跑</b></li>
+      <li>評測平台 <b>Arena</b>（12/5）：分數與 Qwen3.8-Max 幾乎相同（1087 對 1088），每個任務中位成本約<b>低 94%</b>（0.10 對 1.67 美元）</li>
+      <li>騰訊混元 <b>Hy4 flash</b>（11/16，<b>官方說法</b>）：日常工作盲測與 Claude Haiku 5.5 相當，任務成本<b>低 18 倍</b></li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>AI 的單價正快速下降，同樣的工作以前要花一塊、現在可能一毛；但用哪一家，要看客戶對資料放哪裡、合規的要求。</p>
+    <p class="datemark">出處：@Alibaba_Qwen、@arena、@TencentHunyuan on X</p>
+  </section>
+
+  <!-- P10 新聞 9／10 不只美國 ②：阿里 HappyWan（可砍） -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 9/10</span><span class="news-topic">不只美國</span><span class="news-date">2026-12-07 · 台灣時間</span></div>
+    <p class="hero-line nt">阿里 HappyWan 影片模型：<br>一次生成 <span class="em">45 秒</span>完整故事</p>
+    <ul class="npts">
+      <li>一次生成 <b>45 秒</b>完整故事</li>
+      <li>最多 <b>70 個</b>多模態參考素材，可<b>精準編輯</b></li>
+      <li>支援多種<b>語言與方言</b></li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>產品介紹、活動短片的「初稿」會越來越便宜；但品牌、事實和最後把關，仍然要人。</p>
+    <p class="datemark">出處：@HappyWanAI（官方帳號）on X</p>
+  </section>
+
+  <!-- P11 新聞 10／10 不只美國 ③：歐洲 Mistral -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <div class="news-head"><span class="news-tag">新聞快打 10/10</span><span class="news-topic">不只美國</span><span class="news-date">2026-12-03 · 台灣時間</span></div>
+    <p class="hero-line nt">歐洲 Mistral：AI 做的內容，<br>預設<span class="em">加上標記</span></p>
+    <ul class="npts">
+      <li>旗下產品與推論層提供<b>「輸出標記與檢測」</b></li>
+      <li><b>Vibe</b> 預設開啟；<b>Studio 與 API</b> 可用</li>
+      <li>官網可檢查文字或檔案<b>是不是 AI 產生</b></li>
+    </ul>
+    <p class="case-line"><b>對做生意的人：</b>客戶、平台之後可能會問「這是不是 AI 做的」；你對外的文案和圖片，先想好怎麼回答。</p>
+    <p class="datemark">出處：Mistral AI 官方帳號 on X</p>
+  </section>
+
+  <!-- ===== 冷開場（黑底；放在新聞區最後一頁與文章介紹之間） -->
+
+  <!-- P12 冷開場（v3：由原 P1 移到新聞區之後、文章介紹之前；黑底） -->
+  <section class="slide center dark">
+    <p class="cold-lines" style="margin-top:0">新聞講完，回到今天的主角。12 月初，美國一位創業家在 X 上發了一篇長文，不到一週——</p>
+    <div class="cold-duo">
+      <div class="cd"><p class="cold-num">1,123<small>萬</small></p><p class="cold-lbl">次觀看</p></div>
+      <div class="cd"><p class="cold-num">11.2<small>萬</small></p><p class="cold-lbl">人按了收藏</p></div>
+    </div>
+    <p class="cold-lines" style="margin-top:34px">收藏是按讚的將近 <b>4 倍</b>。大家不是看完就走，是<b>存起來，要照著做</b>。</p>
+    <p class="cold-src">觀看 11,234,848　·　收藏 112,311　·　按讚 29,124　·　X 公開數據，截至 2026-12-10（台灣時間）</p>
+  </section>
+
+  <!-- ===== 主線：Greg 文章 ===== -->
+  <!-- P13 文章介紹（真實截圖＋連結＋QR） -->
+  <section class="slide center">
+    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
+    <p class="kicker">就是這一篇</p>
+    <h2 class="head sm">這篇文章，<span class="em">1,123 萬</span>人看過</h2>
+    <div class="art">
+      <div class="shot">
+        <img src="images/greg-article-opening.png" alt="Greg Isenberg 文章開頭截圖：How to get dangerously good with AI agents">
+      </div>
+      <div class="art-side">
+        <div class="qr-row">
+          <img class="qr" src="images/qr-greg-article.svg" alt="QR code：Greg Isenberg 文章">
+          <div class="qr-txt">
+            <p class="cap">掃一下，<br>原文帶回家</p>
+            <p class="au">Greg Isenberg<br>2026-12-04（台灣時間）</p>
+          </div>
+        </div>
+        <a class="art-link" href="https://x.com/gregisenberg/article/2128546860163879229" target="_blank" rel="noopener">點這裡開原文 ↗<small>x.com/gregisenberg/article/2128546860163879229</small></a>
+        <p class="au">〈How to get dangerously good with AI agents〉</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- P14 核心論點＋地圖 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">這篇文章在講什麼</p>
@@ -322,11 +561,11 @@
       <li><span class="an">③</span>SOP：重複的事寫下來<span class="pn">照你的方式做</span></li>
       <li><span class="an">④</span>驗收標準：怎樣才算做對<span class="pn">不靠感覺</span></li>
     </ul>
-    <p class="src-line">Greg Isenberg〈How to get dangerously good with AI agents〉，2026-12-04（台灣時間）　·　原文七個部分，今天挑四個</p>
+    <p class="src-line">原文七個部分，今天挑四個</p>
   </section>
 
   <!-- ===== ① 交代 ===== -->
-  <!-- P5 新人 -->
+  <!-- P15 新人 -->
   <section class="slide split">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <div class="col-text">
@@ -338,7 +577,7 @@
     <div class="col-media"><img class="illus" src="images/s05-new-hire.jpg" alt="把一張交代單交給新人"></div>
   </section>
 
-  <!-- P6 交代單 -->
+  <!-- P16 交代單 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">① 交代　·　一張交代單</p>
@@ -364,7 +603,7 @@
     <p class="src-line">五欄範本出自 Greg 原文（目標／背景／完成長這樣／避免／自我檢查）；感謝信是示範例</p>
   </section>
 
-  <!-- P7 實習生（可砍） -->
+  <!-- P17 實習生（可砍） -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="quote md">如果一個聰明的實習生，<br>拿這一頁就做得出來——<br><span class="em">AI 也做得出來。</span></p>
@@ -372,7 +611,7 @@
   </section>
 
   <!-- ===== ② 交接手冊 ===== -->
-  <!-- P8 交接手冊 -->
+  <!-- P18 交接手冊 -->
   <section class="slide split">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <div class="col-text">
@@ -390,7 +629,7 @@
     <div class="col-media"><img class="illus" src="images/s08-handbook.jpg" alt="交接手冊"></div>
   </section>
 
-  <!-- P9 講兩次（可砍） -->
+  <!-- P19 講兩次（可砍） -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">② 交接手冊　·　怎麼知道它有用</p>
@@ -402,18 +641,8 @@
     <p class="src-line">Greg 原文：每份大約一頁就好，太長它反而會漏看</p>
   </section>
 
-  <!-- P10 新聞：Notion -->
-  <section class="slide center">
-    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <div class="news-head"><span class="news-tag">新聞</span><span class="news-topic">Notion 執行長 · 12/8</span></div>
-    <p class="hero-line sm">「客戶的資料，<span class="em">屬於客戶</span>」</p>
-    <p class="sublines">Notion 執行長 Ivan Zhao 發起一個工作小組，<b>OpenAI、Microsoft、Nvidia</b> 都加入了：<br>你餵給 AI 的背景資料，應該在<b>每一家 AI</b> 之間都帶得走。</p>
-    <p class="case-line"><b>對做生意的人：</b>交接手冊要放在<b>你自己手上</b>。AI 每幾個月換一輪，寫下來的東西，換工具也帶得走。</p>
-    <p class="datemark">2026-12-08（台灣時間）　·　Ivan Zhao on X「Interoperable Context」工作小組</p>
-  </section>
-
   <!-- ===== ③ SOP ===== -->
-  <!-- P11 SOP 怎麼來 -->
+  <!-- P20 SOP 怎麼來 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">③ SOP</p>
@@ -427,7 +656,7 @@
     <p class="cue">跑個五、六次，它就會照你的方式做。</p>
   </section>
 
-  <!-- P12 寫理由（可砍） -->
+  <!-- P21 寫理由（可砍） -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">③ SOP　·　一個小訣竅</p>
@@ -436,11 +665,11 @@
       <div class="side bad"><p class="tag">只寫規定</p><p class="ttl">「數字不准用估的。」</p><p class="d">它會照做。但遇到沒寫到的情況，就不知道該怎麼辦。</p></div>
       <div class="side good"><p class="tag">連理由一起寫</p><p class="ttl">「數字不准用估的，<br>因為這封信會被轉寄。」</p><p class="d">它懂你在怕什麼，沒寫到的情況也能自己判斷。</p></div>
     </div>
-    <p class="cue">第一份 SOP：挑你最討厭的那件每週例行公事。</p>
+    <p class="cue">作者建議：第一份 SOP，挑最討厭的每週例行公事。</p>
   </section>
 
   <!-- ===== ④ 驗收標準 ===== -->
-  <!-- P13 驗收 -->
+  <!-- P22 驗收 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="kicker">④ 驗收標準　·　作者說這段最重要，也最多人跳過</p>
@@ -452,93 +681,114 @@
     </div>
   </section>
 
-  <!-- P14 新聞：新模型（可砍） -->
-  <section class="slide center">
-    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <div class="news-head"><span class="news-tag">新聞</span><span class="news-topic">Google · Meta · 12/9 同一天</span></div>
-    <p class="hero-line sm">新的 AI，<span class="em">每週都在出</span></p>
-    <div class="tri">
-      <div class="c"><p class="who">GOOGLE</p><p class="nm">Nano Banana 3</p><p class="d">做圖用：透明背景、拆圖層、指定品牌色和字型、放大到 8K。</p></div>
-      <div class="c"><p class="who">META</p><p class="nm">Muse Ember 1.1</p><p class="d">小模型新版；Meta 的 API 免費開放一週。</p></div>
-    </div>
-    <p class="case-line"><b>對做生意的人：</b>不用每個都追。新的出來，拿你那 20 題考一次——<b>分數更高、又更省，再換</b>。</p>
-    <p class="datemark">2026-12-09（台灣時間）　·　@NanoBanana、Mark Zuckerberg on X</p>
-  </section>
-
   <!-- ===== 放手之前 ===== -->
-  <!-- P15 新聞：付錢、打電話 -->
+  <!-- P23 兩條規矩 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <div class="news-head"><span class="news-tag">新聞</span><span class="news-topic">OpenAI · xAI</span></div>
-    <p class="hero-line sm">AI 開始<span class="em">替你付錢、替你打電話</span></p>
-    <div class="tri">
-      <div class="c"><p class="who">OPENAI　·　11/14</p><p class="nm">ChatGPT Wallet</p><p class="d">AI 助理替你下單付款：每筆都要你核准，它拿不到真實卡號。美國 Pro 用戶先開放。</p></div>
-      <div class="c"><p class="who">XAI　·　12/5</p><p class="nm">Grok Bot</p><p class="d">可以用<b>你本人的電話號碼</b>打電話。</p></div>
+    <p class="kicker">放手之前<span class="eg-tag">舉例（示意情境，非真實案例）</span></p>
+    <h2 class="head sm">放手有順序：<span class="em">先草稿，再放手</span></h2>
+    <p class="head-sub">情境：你請 AI 每天幫你寫<b>客戶跟進信和報價單</b>。</p>
+    <div class="flow">
+      <div class="st"><p class="when">第 1–2 週</p><p class="do">只寫<span class="em">草稿</span>，<br>你按送出</p><p class="dd">每封你自己看過、改過，才寄。</p></div>
+      <span class="ar">→</span>
+      <div class="st"><p class="when">連續 10 封</p><p class="do">你都<span class="em">不用改</span></p><p class="dd">它才算「上手」了。</p></div>
+      <span class="ar">→</span>
+      <div class="st go"><p class="when">之後</p><p class="do">「例行的」<br>可以自己寄</p><p class="dd">照舊的那種跟進信、報價單。</p></div>
     </div>
-    <p class="case-line"><b>對做生意的人：</b>AI 能做的事，越來越「做了就收不回來」。放手之前，先立規矩。</p>
-    <p class="datemark">2026-11-14、2026-12-05（台灣時間）　·　OpenAI 官方公告、@bot on X</p>
-  </section>
-
-  <!-- P16 兩條規矩 -->
-  <section class="slide center">
-    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <p class="kicker">放手之前</p>
-    <h2 class="head sm">兩條規矩，<span class="em">先寫進手冊</span></h2>
-    <div class="two">
-      <div class="r"><p class="when">新交給它的工作，前兩週</p><p class="ask">先出草稿，<span class="em">你按送出</span></p><p class="sub">連續 10 次你都不用改，再讓它自己跑。</p></div>
-      <div class="r"><p class="when">寄出去、付錢、刪東西</p><p class="ask">一律<span class="em">先問我</span></p><p class="sub">密碼、卡號，不要貼進對話裡。</p></div>
+    <div class="never">
+      <p class="nl">但這三件事，<br><span class="em">永遠先問你</span></p>
+      <div class="chips2">
+        <div class="ch">寄給新客戶<br>或大客戶</div>
+        <div class="ch">付款<br>或退款</div>
+        <div class="ch">刪除<br>任何資料</div>
+      </div>
     </div>
   </section>
 
   <!-- ===== 收尾 ===== -->
-  <!-- P17 一個動作 -->
+  <!-- P24 可搬家（v3b 新增；原「只教了一個動作」併入本頁，成為底部一句） -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <p class="quote md">這篇文章，<br>其實只教了<span class="em">一個動作</span>。</p>
-    <p class="quote-tie">把只存在你腦袋裡的——<b>你要什麼、你知道什麼、事情怎麼做、怎樣才算好</b>——<br>寫下來，放在 AI 讀得到的地方。</p>
+    <p class="kicker">收尾　·　怎麼做到可搬家</p>
+    <h2 class="head sm">整套都是文件，<span class="em">所以搬得走</span></h2>
+    <p class="head-sub">像員工離職換人：<b>交接手冊還在，新人看了就能上手。</b></p>
+    <div class="mv">
+      <div class="ai"><p class="nm">AI 舊</p><p class="sb">今年用的<br>A 家</p></div>
+      <div class="link"><p class="a">→</p><p class="c">今年<br>照著做</p></div>
+      <div class="pile">
+        <span class="strap">一疊普通文件，整疊帶走</span>
+        <div class="doc d1"><b>交代單</b><span>你要什麼</span></div>
+        <div class="doc d2"><b>交接手冊</b><span>你知道什麼</span></div>
+        <div class="doc d3"><b>SOP</b><span>事情怎麼做</span></div>
+        <div class="doc d4"><b>驗收標準</b><span>怎樣才算好</span></div>
+      </div>
+      <div class="link"><p class="a">→</p><p class="c">明年<br>整疊交給它</p></div>
+      <div class="ai new"><p class="nm">AI 新</p><p class="sb">明年換的<br>B 家，<b>接手照做</b></p></div>
+    </div>
+    <p class="cue">整篇文章，其實只教了一個動作：<br>把腦袋裡的，寫下來。</p>
   </section>
 
-  <!-- P18 帶得走 -->
-  <section class="slide center">
-    <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
-    <p class="kicker">今天就能做的一件事</p>
-    <h2 class="head">寫一頁<span class="em">交接手冊</span></h2>
-    <ul class="steps">
-      <li><span class="sn">1</span>我們公司做什麼、客人是誰</li>
-      <li><span class="sn">2</span>哪些話可以對外講，哪些絕對不能講</li>
-      <li><span class="sn">3</span>我最受不了 AI 寫的哪一句</li>
-    </ul>
-    <p class="cue">作者說：如果只做一件事，今天就把這本手冊開起來。</p>
-  </section>
-
-  <!-- P19 金句 -->
+  <!-- P25 金句 -->
   <section class="slide center">
     <img class="logo-tl" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="quote">工具會一直換，<br><span class="em">寫下來的會留著。</span></p>
     <p class="quote-by">—— Greg Isenberg：「檔案，比工具活得久。」（意譯）</p>
   </section>
 
-  <!-- P20 出處 -->
+  <!-- ===== 出處（3 頁） ===== -->
+  <!-- P26 出處 1／3 -->
   <section class="slide center">
-    <p class="src-title">出處（都能點，想拍的可以拍）</p>
+    <p class="src-title">出處 1／3　·　主文與新聞 1–2（都能點，想拍的可以拍）</p>
     <div class="src-cols">
       <ul class="src-list">
-        <li><span class="lbl">主文 · Greg Isenberg</span>〈How to get dangerously good with AI agents〉<br><a href="https://x.com/gregisenberg/status/2128546860163879229" target="_blank" rel="noopener">x.com/gregisenberg/status/2128546860163879229</a></li>
-        <li><span class="lbl">觀看／收藏數</span>　X 公開數據，2026-12-10 查詢</li>
-        <li><span class="lbl">Notion · 客戶的資料屬於客戶</span><br><a href="https://x.com/ivanhzhao/status/2129992661776175355" target="_blank" rel="noopener">x.com/ivanhzhao/status/2129992661776175355</a></li>
+        <li><span class="lbl">主文 · Greg Isenberg〈How to get dangerously good with AI agents〉</span>2026-12-04<br><a href="https://x.com/gregisenberg/article/2128546860163879229" target="_blank" rel="noopener">x.com/gregisenberg/article/2128546860163879229</a><br><span style="color:var(--soft)">觀看／收藏／按讚數：X 公開數據，2026-12-10 查詢</span></li>
+        <li><span class="lbl">新聞 1 · Anthropic 上市</span>2026-11-19　Anthropic 官方帳號<br><a href="https://x.com/AnthropicAI/status/2123196808675405860" target="_blank" rel="noopener">x.com/AnthropicAI/status/2123196808675405860</a></li>
       </ul>
       <ul class="src-list">
-        <li><span class="lbl">Google · Nano Banana 3</span><br><a href="https://x.com/NanoBanana/status/2130347878157889653" target="_blank" rel="noopener">x.com/NanoBanana/status/2130347878157889653</a></li>
-        <li><span class="lbl">Meta · Muse Ember 1.1</span><br><a href="https://x.com/finkd/status/2130331586524819547" target="_blank" rel="noopener">x.com/finkd/status/2130331586524819547</a></li>
-        <li><span class="lbl">OpenAI · ChatGPT Wallet</span><br><a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank" rel="noopener">openai.com/index/introducing-chatgpt-wallet</a></li>
-        <li><span class="lbl">xAI · Grok Bot 用你的號碼打電話</span><br><a href="https://x.com/bot/status/2128928386970255681" target="_blank" rel="noopener">x.com/bot/status/2128928386970255681</a></li>
+        <li><span class="lbl">新聞 2 · 新聞 1 後續：上市三週（美東交易日收盤）</span>2026-12-10 查詢<br><a href="https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december" target="_blank" rel="noopener">nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-index…</a>（Nasdaq 官方，12/3）<br><a href="https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html" target="_blank" rel="noopener">www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html</a><br><a href="https://stockanalysis.com/stocks/ant/history/" target="_blank" rel="noopener">stockanalysis.com/stocks/ant/history/</a>（日線價格）<br><a href="https://finance.yahoo.com/quote/ANT/" target="_blank" rel="noopener">finance.yahoo.com/quote/ANT/</a><br><a href="https://preipovaluation.com/anthropic-ipo/key-dates/" target="_blank" rel="noopener">preipovaluation.com/anthropic-ipo/key-dates/</a>（招股書整理：解禁日）</li>
       </ul>
     </div>
-    <p class="src-foot">日期皆為台灣時間。感謝信、交接手冊三行是依原文改寫的示範例。</p>
+    <p class="src-foot">日期皆為台灣時間；股價為美東交易日收盤、非投資建議。感謝信是依原文改寫的示範例。</p>
     <img class="logo-tr" src="images/ctkpro-logo.png" alt="CTK Pro">
   </section>
 
-  <!-- P21 謝謝 -->
+  <!-- P27 出處 2／3 -->
+  <section class="slide center">
+    <p class="src-title">出處 2／3　·　新聞 3–7</p>
+    <div class="src-cols">
+      <ul class="src-list">
+        <li><span class="lbl">新聞 3 · ChatGPT Wallet</span>2026-11-14　OpenAI<br><a href="https://x.com/ChatGPT/status/2121283151729496235" target="_blank" rel="noopener">x.com/ChatGPT/status/2121283151729496235</a><br><a href="https://openai.com/index/introducing-chatgpt-wallet/" target="_blank" rel="noopener">openai.com/index/introducing-chatgpt-wallet</a></li>
+        <li><span class="lbl">新聞 4 · Grok Bot 用你的號碼打電話</span>2026-12-05　Grok Bot 官方帳號<br><a href="https://x.com/bot/status/2128928386970255681" target="_blank" rel="noopener">x.com/bot/status/2128928386970255681</a></li>
+        <li><span class="lbl">新聞 5 · Notion「客戶的資料屬於客戶」</span>2026-12-08　Ivan Zhao<br><a href="https://x.com/ivanhzhao/status/2129992661776175355" target="_blank" rel="noopener">x.com/ivanhzhao/status/2129992661776175355</a></li>
+      </ul>
+      <ul class="src-list">
+        <li><span class="lbl">新聞 6 · Google Nano Banana 3</span>2026-12-09　@NanoBanana<br><a href="https://x.com/NanoBanana/status/2130347878157889653" target="_blank" rel="noopener">x.com/NanoBanana/status/2130347878157889653</a></li>
+        <li><span class="lbl">新聞 7 · Meta Muse Ember 1.1</span>2026-12-09　Mark Zuckerberg<br><a href="https://x.com/finkd/status/2130331586524819547" target="_blank" rel="noopener">x.com/finkd/status/2130331586524819547</a></li>
+      </ul>
+    </div>
+    <p class="src-foot">日期皆為台灣時間。</p>
+    <img class="logo-tr" src="images/ctkpro-logo.png" alt="CTK Pro">
+  </section>
+
+  <!-- P28 出處 3／3 -->
+  <section class="slide center">
+    <p class="src-title">出處 3／3　·　新聞 8–10：不只美國</p>
+    <div class="src-cols">
+      <ul class="src-list">
+        <li><span class="lbl">新聞 8 · 阿里 Qwen4-35B-A3B 開放權重</span>2026-12-04　@Alibaba_Qwen<br><a href="https://x.com/Alibaba_Qwen/status/2128672205282435077" target="_blank" rel="noopener">x.com/Alibaba_Qwen/status/2128672205282435077</a></li>
+        <li><span class="lbl">新聞 8 · Arena：Agent Arena 分數與成本</span>2026-12-05　@arena<br><a href="https://x.com/arena/status/2128919818762121567" target="_blank" rel="noopener">x.com/arena/status/2128919818762121567</a></li>
+        <li><span class="lbl">新聞 8 · 騰訊混元 Hy4 flash（官方說法）</span>2026-11-16　@TencentHunyuan<br><a href="https://x.com/TencentHunyuan/status/2122217770314301469" target="_blank" rel="noopener">x.com/TencentHunyuan/status/2122217770314301469</a></li>
+      </ul>
+      <ul class="src-list">
+        <li><span class="lbl">新聞 9 · 阿里 HappyWan 影片模型</span>2026-12-07　@HappyWanAI<br><a href="https://x.com/HappyWanAI/status/2129968179116113926" target="_blank" rel="noopener">x.com/HappyWanAI/status/2129968179116113926</a></li>
+        <li><span class="lbl">新聞 10 · Mistral 輸出標記與檢測</span>2026-12-03　Mistral AI 官方帳號<br><a href="https://x.com/MistralAI/status/2128416994567348586" target="_blank" rel="noopener">x.com/MistralAI/status/2128416994567348586</a></li>
+      </ul>
+    </div>
+    <p class="src-foot">日期皆為台灣時間。</p>
+    <img class="logo-tr" src="images/ctkpro-logo.png" alt="CTK Pro">
+  </section>
+
+  <!-- P29 謝謝 -->
   <section class="slide center">
     <img class="thanks-bni" src="images/bni-logo-onwhite.svg" alt="BNI">
     <p class="thanks">謝謝</p>
@@ -550,7 +800,7 @@
 
 <div class="navbar" id="navbar">
   <button class="nav-arrow" id="prevBtn" aria-label="上一頁">‹</button>
-  <span class="nav-count"><b id="curNo">1</b> / <span id="totNo">21</span></span><!-- JS 覆寫為實際頁數 -->
+  <span class="nav-count"><b id="curNo">1</b> / <span id="totNo">29</span></span><!-- JS 覆寫為實際頁數 -->
   <button class="nav-arrow" id="nextBtn" aria-label="下一頁">›</button>
 </div>
 <div class="progress" id="progress"></div>
@@ -569,11 +819,16 @@
   const nextBtn=document.getElementById('nextBtn');
   totNo.textContent=total;
 
-  function clampHash(){const h=parseInt(location.hash.replace('#',''),10);return (h>=1&&h<=total)?h-1:0;}
+  function clampHash(){
+    const q=parseInt(new URLSearchParams(location.search).get('p'),10);
+    const h=parseInt(location.hash.replace('#',''),10);
+    const n=(q>=1&&q<=total)?q:h;
+    return (n>=1&&n<=total)?n-1:0;}
   function show(i){
     cur=Math.max(0,Math.min(total-1,i));
     slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
     curNo.textContent=cur+1;
+    document.body.classList.toggle('on-dark',slides[cur].classList.contains('dark'));
     progress.style.width=(cur/(total-1))*100+'%';
     history.replaceState(null,'','#'+(cur+1));
   }
