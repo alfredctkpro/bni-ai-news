@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>講者版 · 把腦袋裡的，寫下來 · 2026-12-11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* 講者版：暗底，減少台上反光；左＝要講的重點（大字），右＝聽眾畫面＋細節 */
+  :root{
+    --bg:#17140f; --panel:#221e18; --line:#3a332a;
+    --ink:#f4efe9; --muted:#a89f94; --soft:#7d746a;
+    --red:#ff4a63; --red-bg:rgba(255,74,99,.12); --amber:#f2b64a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;width:100%;overflow:hidden;background:#0d0b08;}
+  body{font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:var(--bg);}
+  .page{position:absolute;inset:0;display:none;}
+  .page.active{display:grid;grid-template-columns:560px 1fr;grid-template-rows:100%;}
+
+  /* ---- 頂列 ---- */
+  .top{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:18px;padding:0 32px;
+       border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--muted);}
+  .top .no{font-size:26px;font-weight:900;color:var(--ink);}
+  .top .no small{font-size:16px;color:var(--soft);font-weight:700;}
+  .top .sec{color:var(--red);letter-spacing:.06em;}
+  .top .time{margin-left:auto;color:var(--amber);font-weight:800;}
+
+  /* ---- 左：要講的重點 ---- */
+  .left{padding:78px 34px 40px 36px;display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;overflow:hidden;}
+  .left h2{font-size:17px;font-weight:800;letter-spacing:.14em;color:var(--soft);margin-bottom:16px;}
+  .pts{list-style:none;counter-reset:n;display:flex;flex-direction:column;gap:16px;}
+  .pts li{counter-increment:n;display:flex;gap:16px;font-size:29px;font-weight:700;line-height:1.38;}
+  .pts li::before{content:counter(n);flex:none;width:40px;height:40px;border-radius:10px;background:var(--red-bg);
+                  color:var(--red);font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+  .pts li b{color:var(--red);font-weight:900;}
+  .pts li.stage::before{background:#2f2a22;color:var(--amber);}
+  .pts li.stage{color:var(--amber);font-size:24px;font-weight:700;}
+  .next{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:18px;color:var(--muted);}
+  .next b{color:var(--ink);}
+
+  /* ---- 右：聽眾畫面＋細節 ---- */
+  .right{padding:76px 34px 40px 34px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0;overflow:hidden;}
+  .preview{width:384px;height:216px;margin-top:auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;flex:none;}
+  .preview iframe{width:1280px;height:720px;border:0;transform:scale(.3);transform-origin:0 0;pointer-events:none;}
+  .preview .lbl{position:absolute;right:8px;top:6px;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:6px;letter-spacing:.08em;}
+  .detail{font-size:18px;line-height:1.62;color:#d8d0c6;overflow:hidden;flex:1;min-height:0;}
+  .detail p{margin-bottom:7px;}
+  .detail .dh{font-size:14px;font-weight:800;letter-spacing:.14em;color:var(--soft);margin-bottom:6px;}
+  .detail b{color:#fff;}
+  .detail .mu{color:var(--amber);font-size:15.5px;}
+  .detail .src{font-size:14px;color:var(--soft);margin-top:4px;}
+  .detail dt{color:var(--ink);font-weight:800;font-size:15px;letter-spacing:.08em;margin-top:8px;}
+  .detail dt:first-child{margin-top:0;}
+  .detail dd b{color:var(--ink);}
+  .detail .warn{color:var(--amber);}
+
+  /* ---- 導覽 ---- */
+  .navbar{position:fixed;right:20px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:40;user-select:none;}
+  .navbar button{border:none;background:none;cursor:pointer;font-size:24px;color:var(--soft);padding:2px 9px;border-radius:8px;}
+  .navbar button:hover{color:var(--red);}
+  .progress{position:fixed;left:0;bottom:0;height:3px;background:var(--red);width:0;transition:width .3s;z-index:40;}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="navbar"><button id="prevBtn" aria-label="上一頁">‹</button><button id="nextBtn" aria-label="下一頁">›</button></div>
+<div class="progress" id="progress"></div>
+
+<script>
+// 正式版投影片（同資料夾上一層；本機與 GitHub Pages 都適用）
+const DECK = '../index.html';
+const TOTAL = 21;
+
+// 每頁一筆：sec＝段落、time＝累計目標時間、pts＝左邊重點（關鍵字＋結構提醒）、story＝右下完整故事／細節、src＝出處、next＝下一頁
+const PAGES = [
+  { // P1
+    sec:'0 · 冷開場', time:'0:00 → 0:40',
+    pts:['12 月初，美國創業家一篇長文','不到一週 <b>1,123 萬</b>次觀看','先不講內容，<b>換頁講收藏數</b>'],
+    story:`<p>作者 <b>Greg Isenberg</b>：美國創業家，主持創業點子 podcast（Startup Ideas Podcast），X 上約 80 萬追蹤。</p>
+      <p>文章 12/4 凌晨（台灣時間）發在 X 的長文功能上，標題是〈How to get dangerously good with AI agents〉，大意是「怎麼把 AI 用到好得嚇人」。</p>
+      <p>數字是 12/10 中午查的：觀看 11,234,848 次。現場說「一千一百多萬」就好。</p>`,
+    src:'X 公開數據（2026-12-10 查詢）',
+    next:'但更特別的是：11.2 萬人按了收藏'
+  },
+  { // P2
+    sec:'0 · 冷開場', time:'0:40 → 1:20',
+    pts:['<b>11.2 萬</b>人收藏','是按讚的<b>將近 4 倍</b>','不是看完就走，是<b>存起來要照著做</b>','拋問題：大家存的到底是什麼？'],
+    story:`<p>收藏 112,311、按讚 29,124，約 3.9 倍。一般貼文按讚會比收藏多很多，這篇反過來。</p>
+      <p><b>這頁的意思</b>：大家把它當「說明書」存起來，不是當新聞看。這就是今天要拆給大家的東西。</p>
+      <p class="mu">中文圈也大量轉發，有人說它「含金量吊打 1000 美元的付費課」，不用在台上講。</p>`,
+    src:'X 公開數據（2026-12-10 查詢）',
+    next:'封面：把腦袋裡的，寫下來'
+  },
+  { // P3
+    sec:'0 · 封面', time:'1:20 → 1:50',
+    pts:['題目：<b>把腦袋裡的，寫下來</b>','「今天幫大家把這份說明書，翻成老闆版」','15 分鐘多，四件事，最後帶一件今天就能做的事'],
+    story:`<p><b>整場地圖</b>（約 17–18 分鐘）：</p>
+      <p>① 交代：像交代新人 → ② 交接手冊（記憶）＋ Notion 新聞 → ③ SOP → ④ 驗收標準 ＋ 新模型新聞 → 放手之前：付錢、打電話的新聞＋兩條規矩 → 收尾：一個動作、今天寫一頁交接手冊。</p>
+      <p class="mu">全場不講檔名、不講程式、不 demo。原文的 AGENTS.md／skills／evals，台上一律講「交接手冊／SOP／驗收標準」。</p>`,
+    src:'',
+    next:'大家用的 AI 都一樣，差在外面那一圈'
+  },
+  { // P4
+    sec:'0 · 核心論點', time:'1:50 → 3:00',
+    pts:['大家用的 AI 都一樣','差在<b>外面那一圈</b>：怎麼交代、給它什麼記憶、重複的事有沒有寫下來、怎麼驗收','原文七段，<b>今天挑四段</b>'],
+    story:`<p><b>原文開頭的論點</b>：多數人每天用 AI，打開對話框問一句、拿到還可以的答案就走，只用到一小部分。真正拉開差距的人用的是<b>同一批模型</b>，差在模型外面那套東西：怎麼交代它、給它一份能讀的記憶、把重複的工作寫成說明、還有一套檢驗它有沒有做對的方法。</p>
+      <p><b>原文七段</b>：①交代 ②記憶 ③自己寫 skill ④用 eval 測 ⑤品味與主動性 ⑥同時跑多個 agent ⑦接工具、排程。今天講 ①②③④，再用 ⑦ 的「先問我」規矩收尾；⑤⑥ 對老闆比較遠，不講。</p>
+      <p>比喻：<b>同一台車，有人只會開一檔。</b></p>`,
+    src:'Greg Isenberg 原文（X，2026-12-04 台灣時間）',
+    next:'① 交代：AI 不笨，是你只給了一行字'
+  },
+  { // P5
+    sec:'① 交代', time:'3:00 → 3:50',
+    pts:['AI 不笨，是你<b>只給了一行字</b>','想成：第一天上班、很聰明、<b>沒背景</b>的新人','你怎麼交代新人，就怎麼交代 AI'],
+    story:`<p>原文：大家打一行字拿到普通的答案，就怪模型；但模型手上就只有那一行。</p>
+      <p>可以問台下：「你會對新來的業務只說一句『去寫個提案』嗎？」——不會，你會講客戶是誰、要什麼、上次哪裡踩過雷。</p>`,
+    src:'Greg 原文第 1 段〈Brief it like a new hire〉',
+    next:'一張交代單：五個欄位，加最後一句'
+  },
+  { // P6
+    sec:'① 交代', time:'3:50 → 5:20',
+    pts:['左：「幫我寫年終感謝信」→ <b>它只能猜</b>','右：五欄——目標、背景、完成長這樣、不要、先自己檢查','<b>最後一句最重要</b>：開工前先問我五個問題'],
+    story:`<p><b>五欄是原文範本</b>：Goal（要什麼、為什麼重要）／Context（給誰、已經有什麼）／Done looks like（成品長怎樣、格式、長度）／Avoid（以前踩過的雷）／Check your work（交給我之前怎麼自我檢查）。</p>
+      <p><b>最後一句</b>：「開工前，先問我最多五個問題。」作者說這句比前面五欄加起來還有用——讓它在還便宜的時候，先找到你沒想清楚的地方。</p>
+      <p><b>年終感謝信是我們改寫的示範</b>（原文例子是寫給投資人的月報），挑年底大家都會遇到的事。</p>
+      <p class="mu">講「不要」那欄時可以補：把你以前退過的版本寫進去，它就不會再給你同一個爛點子。</p>`,
+    src:'Greg 原文第 1 段（範本為原文，感謝信例為改寫）',
+    next:'如果實習生拿這一頁做得出來，AI 也做得出來'
+  },
+  { // P7
+    sec:'① 交代（可砍）', time:'5:20 → 6:00',
+    pts:['測試法：<b>聰明的實習生</b>拿這一頁做得出來嗎？','小技巧：<b>用講的</b>','打字一行 vs 講兩分鐘 → 那兩分鐘就是背景'],
+    story:`<p>原文：不確定交代清不清楚，就想像交給一個沒有任何背景的聰明實習生；他拿這一頁就能做，AI 也能。</p>
+      <p>原文也建議用語音口述：打字大家只寫一行，講話會講兩分鐘，那兩分鐘正是 AI 缺的背景。講得亂沒關係，可以請 AI 整理成交代單再給你看。</p>
+      <p class="mu">超時第一個砍這頁，P6 講完直接接 P8。</p>`,
+    src:'Greg 原文第 1 段',
+    next:'② 交接手冊：每開一次新對話，它都從零開始'
+  },
+  { // P8
+    sec:'② 交接手冊', time:'6:00 → 7:20',
+    pts:['每開新對話，它都<b>從零開始</b>','給它一本<b>交接手冊</b>，每次動手前先讀','五樣：我是誰／我講話的樣子／哪些話能對外講／做過的決定／每個客戶一頁'],
+    story:`<p>原文：沒有記憶，每次都從零開始，你一天花很多時間在重新解釋自己。記憶系統聽起來很複雜，其實就是<b>一疊它每次都會先讀的文字檔</b>。</p>
+      <p>原文的檔案（台上不講檔名）：我是誰、怎麼做決定 → me；我怎麼寫東西、喜歡和討厭的例子 → voice；公司真實、可以對外講的事 → facts；做了什麼決定、何時、為什麼 → decisions；每個合作對象一頁、每個專案一頁。</p>
+      <p><b>最快的填法</b>：講 20 分鐘，或讓 AI 一次問一題、最多 25 題來訪問你，再整理進手冊。</p>`,
+    src:'Greg 原文第 2 段〈Give it a memory〉',
+    next:'同一件事講兩次，就是手冊漏了'
+  },
+  { // P9
+    sec:'② 交接手冊（可砍）', time:'7:20 → 8:00',
+    pts:['怎麼知道有用：<b>不用再重複講</b>','每做完一件事：「你學到什麼？寫進手冊」','每週一次：「哪裡過時、哪裡打架？問我再改」'],
+    story:`<p>原文：當你不用再重複自己，就代表它有用；同一件事要講兩次，就是手冊裡少了東西。</p>
+      <p>兩個習慣：每份大約一頁（太長它會漏看）；每週大掃除，找出過時、互相矛盾、重複寫的地方，問過你再改。</p>`,
+    src:'Greg 原文第 2 段',
+    next:'新聞：Notion 執行長「客戶的資料屬於客戶」'
+  },
+  { // P10
+    sec:'② 交接手冊 · 新聞', time:'8:00 → 9:00',
+    pts:['Notion 執行長：「客戶的資料，<b>屬於客戶</b>」','發起工作小組，<b>OpenAI、Microsoft、Nvidia</b> 加入','對做生意的人：手冊放<b>你自己手上</b>，換工具也帶得走'],
+    story:`<p><b>新聞</b>：12/8（台灣時間）Notion 執行長 Ivan Zhao 在 X 發文：「客戶的 context 屬於客戶，應該在每個模型、每個 agent 之間都能用。」並宣布和 OpenAI、Microsoft、Nvidia 成立「Interoperable Context」工作小組，開放所有做 AI 的人加入。</p>
+      <p><b>白話</b>：你花時間餵給某一家 AI 的背景資料，不該被鎖在那一家。</p>
+      <p><b>串回 Greg</b>：他也說，不管你用哪個工具，記憶、SOP、驗收標準都要自己留一份純文字，等更好的工具出來就能搬家。</p>`,
+    src:'Ivan Zhao on X，2026-12-08（台灣時間）',
+    next:'③ SOP：不用從白紙開始寫'
+  },
+  { // P11
+    sec:'③ SOP', time:'9:00 → 10:10',
+    pts:['不用從白紙開始','做一次 → 一直糾正 → <b>叫它自己寫成 SOP</b>','下次錯了，再補一行','跑<b>五、六次</b>就會照你的方式做'],
+    story:`<p>原文的 skill，就是「一件事一頁、用白話寫的做法」；你能跟同事解釋的事，就寫得出來。</p>
+      <p>作者不建議從白紙寫：先和 AI 一起做一次、改到對，再叫它寫下來，內容包括什麼時候用、步驟、完成前要檢查什麼、今天被糾正過的每個錯。</p>
+      <p>第一版一定會錯，每錯一次就變成檔案裡新的一行；作者說五、六次後它就會照你的方式做。</p>
+      <p class="mu">驗證法（可提可不提）：開一個全新對話，只給它這份 SOP，做得對才算寫完；如果你還要在對話裡補充，那些補充就該寫進 SOP。</p>`,
+    src:'Greg 原文第 3 段〈Write your own skills〉',
+    next:'規定後面，寫上為什麼'
+  },
+  { // P12
+    sec:'③ SOP（可砍）', time:'10:10 → 11:00',
+    pts:['「數字不准用估的」vs「……<b>因為這封信會被轉寄</b>」','有理由，沒寫到的情況它也會判斷','第一份 SOP：<b>你最討厭的每週例行公事</b>'],
+    story:`<p>這是原文的例子，原句："Never estimate a number, because people forward this email."</p>
+      <p>只寫規定，它會照做；寫上理由，遇到你沒想到的情況，它也能做出對的判斷。</p>
+      <p>作者建議第一份 SOP 挑最討厭的每週例行事，馬上有感；再來是每天做的事，和只有你會做的事。每份 SOP 只做一件事。</p>`,
+    src:'Greg 原文第 3 段',
+    next:'④ 驗收標準：「感覺還不錯」，不是驗收'
+  },
+  { // P13
+    sec:'④ 驗收標準', time:'11:00 → 12:30',
+    pts:['作者說：<b>最重要、也最多人跳過</b>','「感覺還不錯」<b>不是驗收</b>','20 題真題（三分之一難題）','只問是非題','<b>換另一家 AI 改考卷</b>'],
+    story:`<p><b>輕輕回扣上次</b>：「上次講答案卷要在你手上，這次講怎麼出這份考卷。」一句帶過，不重講 10/16。</p>
+      <p>原文的 eval 就是給 AI 的考試：拿你已經知道好答案長怎樣的題目給它做、打分數；之後改一個地方再考一次，分數變高才留。</p>
+      <p><b>三個細節都出自原文</b>：大約 20 個真實案例，至少三分之一要是難題，包括它以前錯過的；用 3–6 個是非題，不打 1–5 分，因為「3 分」看不出要改哪裡；改考卷用不同的模型，因為模型改自己的作業會放水。</p>
+      <p>原文的是非題例子：每個事實和數字都對嗎？我會不改就寄出嗎？</p>`,
+    src:'Greg 原文第 4 段〈Test it with evals〉',
+    next:'新聞：新的 AI，每週都在出'
+  },
+  { // P14
+    sec:'④ 驗收標準 · 新聞（可砍）', time:'12:30 → 13:20',
+    pts:['12/9 同一天：Google <b>Nano Banana 3</b>、Meta <b>Muse Ember 1.1</b>','對做生意的人：<b>不用每個都追</b>','拿你那 20 題考一次，分數更高、又更省，再換'],
+    story:`<p><b>Nano Banana 3</b>（Google，12/9 台灣時間）：Google 的做圖模型新版，可以做透明背景、拆圖層、指定色碼和字型、最高放大到 8K、多輪修改保持一致。Gemini App、AI Studio 已開放。</p>
+      <p><b>Muse Ember 1.1</b>（Meta，12/9 台灣時間，Zuckerberg 親自發文）：小模型的新版，Meta Model API 免費開放一週。</p>
+      <p><b>串回 Greg</b>：原文說，新模型出來時，把考試重跑一次，就知道它對「你的工作」是不是更好。</p>
+      <p class="mu">不要講跑分。也不要講成「做圖 AI 取代設計師」，只講「新的一直出、要有自己的考題」。</p>`,
+    src:'@NanoBanana、Mark Zuckerberg on X，2026-12-09（台灣時間）',
+    next:'新聞：AI 開始替你付錢、替你打電話'
+  },
+  { // P15
+    sec:'放手之前 · 新聞', time:'13:20 → 14:20',
+    pts:['ChatGPT Wallet（11/14）：替你<b>下單付款</b>，每筆要你核准','Grok Bot（12/5）：用<b>你本人的號碼</b>打電話','對做生意的人：越來越多事<b>做了就收不回來</b>'],
+    story:`<p><b>ChatGPT Wallet</b>：OpenAI 11/14（台灣時間）宣布，ChatGPT 的 AI 助理（dots）可以在你核准後替你完成購買；AI 拿不到真實卡號，每筆都有安全確認。先開放給美國 Pro 訂閱者。</p>
+      <p><b>Grok Bot</b>：12/5（台灣時間）官方帳號宣布，可以用使用者本人的電話號碼撥打電話。</p>
+      <p><b>這頁的意思</b>：AI 從「幫你寫」走到「幫你做」：付錢、打電話、寄信。這些做了就收不回來。</p>
+      <p class="mu">10/16 講過「Grok Bot 有自己的 email」，這次只講「打電話」，不要重講 email。</p>`,
+    src:'OpenAI 官方公告 2026-11-14；@bot on X 2026-12-05（台灣時間）',
+    next:'兩條規矩，先寫進手冊'
+  },
+  { // P16
+    sec:'放手之前', time:'14:20 → 15:20',
+    pts:['新工作前兩週：<b>先出草稿，你按送出</b>','連續 <b>10 次</b>不用改，再讓它自己跑','寄出、付錢、刪除：<b>一律先問我</b>','密碼、卡號不貼進對話'],
+    story:`<p>出自原文第 7 段（接工具、排程）。作者建議：新的自動化工作，前兩週維持草稿模式，AI 準備好、你按送出；你連續同意它的草稿 10 次，才讓它自己跑。</p>
+      <p>兩條在 AI 能自己動手後更重要的規矩：密碼和卡號放密碼管理器、不放對話；任何收不回來的事（寄出、付款、刪除）都在交代裡寫「先問我」。</p>
+      <p>比喻：<b>新人試用期，信都是你看過才寄。</b></p>`,
+    src:'Greg 原文第 7 段〈Connect your tools and put it on a schedule〉',
+    next:'這篇文章，其實只教了一個動作'
+  },
+  { // P17
+    sec:'收尾', time:'15:20 → 16:00',
+    pts:['其實只教了<b>一個動作</b>','把只在你腦袋裡的寫下來：你要什麼、你知道什麼、事情怎麼做、怎樣算好','放在 AI 讀得到的地方'],
+    story:`<p>原文結尾：「這份指南的每一段，其實都是同一個動作：把原本只存在你腦袋裡的東西，像是你要什麼、你知道什麼、你怎麼做一件事、什麼叫做好，寫在 AI 讀得到的地方。」</p>
+      <p>串回四段：交代＝你要什麼；交接手冊＝你知道什麼；SOP＝事情怎麼做；驗收標準＝怎樣算好。</p>`,
+    src:'Greg 原文〈Before you go〉',
+    next:'今天就能做的一件事：寫一頁交接手冊'
+  },
+  { // P18
+    sec:'收尾 · 帶得走', time:'16:00 → 17:00',
+    pts:['今天就能做：<b>寫一頁交接手冊</b>','三行：公司做什麼、客人是誰／哪些話能講、哪些不能／最受不了 AI 寫的哪一句','作者：只做一件事的話，今天就把手冊開起來'],
+    story:`<p>原文最後：「如果這份指南你只做一件事，今天就把記憶資料夾建起來，之後的每一步都會變簡單。」台上講成「交接手冊」。</p>
+      <p>三行是我們依原文改寫的最小版本：對應原文的 facts（公司可以對外講的事）、voice／taste（喜歡和討厭的寫法）。</p>
+      <p class="mu">可以加一句互動：「回去用手機打三行就好，貼在你常用的 AI 最前面。」</p>`,
+    src:'Greg 原文結尾（意譯）',
+    next:'金句：工具會一直換，寫下來的會留著'
+  },
+  { // P19
+    sec:'收尾', time:'17:00 → 17:20',
+    pts:['<b>工具會一直換，寫下來的會留著。</b>','講完停兩秒'],
+    story:`<p>原文："And the files outlast the tools. There will be a better model in a few months and probably a better app to run it in, and everything you wrote down will work there too."</p>
+      <p>意譯：檔案比工具活得久；幾個月後會有更好的模型、更好的 App，你寫下來的東西到那邊一樣能用。</p>`,
+    src:'Greg 原文〈Before you go〉',
+    next:'出處頁'
+  },
+  { // P20
+    sec:'出處', time:'17:20 → 17:35',
+    pts:['出處都能點，想拍的可以拍','不用唸'],
+    story:`<p>Greg 原文、Notion、Nano Banana 3、Muse Ember 1.1、ChatGPT Wallet（官方公告頁）、Grok Bot 打電話，共 6 條連結。</p>
+      <p class="mu">被問「哪裡看到的」：「我在 X 上追的，出處頁都有連結。」</p>`,
+    src:'',
+    next:'謝謝'
+  },
+  { // P21
+    sec:'謝謝', time:'17:35 → 17:45',
+    pts:['謝謝大家'],
+    story:`<p>純分享場，不掛引薦頁。</p>`,
+    src:'',
+    next:'（結束）'
+  },
+];
+
+const stage=document.getElementById('stage');
+stage.innerHTML = Array.from({length:TOTAL},(_,i)=>{
+  const p=PAGES[i];
+  if(!p) return `<section class="page"><div class="top"><span class="no">${i+1} <small>/ ${TOTAL}</small></span><span class="sec">（講稿待補）</span></div>
+    <div class="left"><h2>本頁重點</h2><ol class="pts"><li class="stage">這頁的講稿還沒寫</li></ol></div>
+    <div class="right"><div class="preview"><span class="lbl">聽眾畫面</span><iframe data-n="${i+1}" title="聽眾畫面"></iframe></div></div></section>`;
+  return `<section class="page">
+    <div class="top"><span class="no">${i+1} <small>/ ${TOTAL}</small></span><span class="sec">${p.sec}</span><span class="time">⏱ ${p.time}</span></div>
+    <div class="left"><h2>本頁重點</h2>
+      <ol class="pts">${p.pts.map(x=>`<li><span>${x}</span></li>`).join('')}</ol>
+      <div class="preview"><span class="lbl">聽眾畫面</span><iframe data-n="${i+1}" title="聽眾畫面"></iframe></div>
+      <p class="next">下一頁 → <b>${p.next}</b></p></div>
+    <div class="right">
+      <div class="detail"><p class="dh">完整故事</p>${p.story}${p.src?`<p class="src">出處：${p.src}</p>`:''}</div></div></section>`;
+}).join('');
+
+const pages=[...document.querySelectorAll('.page')];
+let cur=0;
+function show(i){
+  cur=Math.max(0,Math.min(TOTAL-1,i));
+  pages.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  // 只載入目前這頁的聽眾畫面（查詢參數強制重新載入，hash 指定頁碼）
+  const f=pages[cur].querySelector('iframe');
+  const want=`${DECK}?p=${cur+1}#${cur+1}`;
+  if(f && f.getAttribute('src')!==want) f.setAttribute('src',want);
+  fitPage(pages[cur]);
+  document.getElementById('progress').style.width=(cur/(TOTAL-1))*100+'%';
+  history.replaceState(null,'','#'+(cur+1));
+}
+// 放不下就縮字：左邊重點不能壓到聽眾畫面，右邊故事不能超出底部
+function fitPage(pg){
+  const pts=pg.querySelector('.pts'), pv=pg.querySelector('.preview'), d=pg.querySelector('.detail');
+  if(pts&&pv){ let f=29; pts.style.setProperty('--fs',f+'px');
+    pts.querySelectorAll('li').forEach(li=>li.style.fontSize='');
+    const gap=()=>pv.getBoundingClientRect().top-pts.getBoundingClientRect().bottom;
+    const sc=stage.getBoundingClientRect().width/1280;
+    while(gap()<16*sc && f>20){ f-=1; pts.querySelectorAll('li').forEach(li=>li.style.fontSize=f+'px'); } }
+  if(d){ let f=18; d.style.fontSize=f+'px';
+    while(d.scrollHeight>d.clientHeight+1 && f>13){ f-=0.5; d.style.fontSize=f+'px'; } }
+}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',()=>{fit();fitPage(pages[cur]);});
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){show(cur+1);e.preventDefault();}
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){show(cur-1);e.preventDefault();}
+  if(e.key==='Home')show(0); if(e.key==='End')show(TOTAL-1);
+});
+document.getElementById('prevBtn').onclick=()=>show(cur-1);
+document.getElementById('nextBtn').onclick=()=>show(cur+1);
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?show(cur+1):show(cur-1);},{passive:true});
+const h=parseInt(location.hash.slice(1),10);
+fit(); show(h>=1&&h<=TOTAL?h-1:0);
+</script>
+</body>
+</html>
